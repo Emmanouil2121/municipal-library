@@ -1,0 +1,350 @@
+
+/* Βασικά χρώματα της εφαρμογής */
+:root {
+    --primary: #173F35;
+    --secondary: #326B57;
+    --beige: #E8DCC8;
+    --background: #F8F5EF;
+    --white: #FFFFFF;
+}
+
+/* Γενικές ρυθμίσεις */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* Κεφαλίδα */
+header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 20px;
+}
+
+/* Μενού πλοήγησης */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: var(--secondary);
+}
+
+/* Κεντρικό περιεχόμενο */
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+section {
+    background-color: var(--white);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2, h3 {
+    color: var(--primary);
+}
+
+/* Κεντρική ενότητα υποδοχής */
+.hero {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 80px 25px;
+}
+
+.hero h2 {
+    color: var(--white);
+    font-size: 36px;
+}
+
+.hero p {
+    color: var(--beige);
+    font-size: 18px;
+}
+
+.hero a {
+    display: inline-block;
+    background-color: var(--beige);
+    color: var(--primary);
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.hero a:hover {
+    background-color: var(--white);
+}
+
+/* Χάρτης βιβλιοθήκης */
+#map {
+    width: 100%;
+    height: 350px;
+    border-radius: 10px;
+    background-color: var(--beige);
+}
+
+/* Φόρμες */
+form {
+    width: 100%;
+    max-width: 450px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--secondary);
+}
+
+button {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--secondary);
+}
+
+a {
+    color: var(--primary);
+}
+
+/* Υποσέλιδο */
+footer {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive σχεδιασμός για κινητά */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    #map {
+        height: 280px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+/* Εικόνα φόντου στην αρχική σελίδα */
+.hero {
+    background-image:
+        linear-gradient(
+            rgba(23, 63, 53, 0.80),
+            rgba(23, 63, 53, 0.80)
+        ),
+        url("../pictures/library.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* Πρόσθετη μορφοποίηση σελίδων σύνδεσης και εγγραφής */
+body > h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-top: 40px;
+}
+
+body > p {
+    text-align: center;
+    padding: 0 15px;
+}
+
+form button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+form label {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+form p {
+    margin-bottom: 20px;
+}
+
+/* Διάταξη Dashboard */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Πλευρικό μενού */
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 25px 20px;
+}
+
+.sidebar h2 {
+    color: var(--white);
+    font-size: 23px;
+    margin-bottom: 30px;
+}
+
+.sidebar p {
+    color: var(--beige);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: var(--white);
+    text-decoration: none;
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar a:hover {
+    background-color: var(--secondary);
+}
+
+/* Επιλογή αποσύνδεσης */
+.sidebar .logout {
+    margin-top: 40px;
+    background-color: var(--beige);
+    color: var(--primary);
+    text-align: center;
+    font-weight: bold;
+}
+
+.sidebar .logout:hover {
+    background-color: var(--white);
+}
+
+/* Περιεχόμενο Dashboard */
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 40px;
+}
+
+.dashboard-content h1 {
+    color: var(--primary);
+}
+
+.welcome-card {
+    border-left: 5px solid var(--secondary);
+}
+
+/* Responsive Dashboard */
+@media (max-width: 768px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+    }
+
+    .sidebar .logout {
+        margin-top: 20px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+}
+/* Μορφοποίηση προσωρινών σελίδων */
+body > p > a {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+body > p > a:hover {
+    background-color: var(--secondary);
+}
