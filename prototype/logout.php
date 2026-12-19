@@ -22,6 +22,6 @@ if (ini_get("session.use_cookies")) {
 // Καταστροφή του session.
 session_destroy();
 
-// Ανακατεύθυνση στη σελίδα σύνδεσης.
+// Ανακατεύθυνση στη δημόσια αρχική σελίδα.
 header("Location: index.php");
 exit;

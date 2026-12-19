@@ -8,8 +8,8 @@ class Database {
      *
      * @return mysqli Η σύνδεση με τη βάση library.
      */
-    public function connect() {
-        $conn = new mysqli("localhost", "root", "", "library");
+    public function connect() 
+    {$conn = new mysqli("localhost", "root", "", "library");
         $conn->set_charset("utf8mb4");
         return $conn;
     }

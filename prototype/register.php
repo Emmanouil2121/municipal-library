@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/db.php';
 
 $message = "";
+$registered = false;
 
 // Έλεγχος υποβολής της φόρμας.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -13,7 +14,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $code = trim($_POST["code"] ?? "");
 
     // Έλεγχος εγκυρότητας πεδίων.
-    if (strlen($username) < 3 || mb_strlen($username) > 50) {
+    if (mb_strlen($username, "UTF-8") < 3
+        || mb_strlen($username, "UTF-8") > 50) {
         $message = "Το username πρέπει να έχει 3-50 χαρακτήρες.";
 
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)
@@ -75,6 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $stmt->execute();
                 $message = "Η εγγραφή ολοκληρώθηκε επιτυχώς!";
+                $registered = true;
 
                 $stmt->close();
             }
@@ -103,6 +106,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <h1>Εγγραφή</h1>
 
     <p><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></p>
+
+    <?php if ($registered): ?>
+        <p><a href="login.php">Μετάβαση στη σύνδεση</a></p>
+    <?php endif; ?>
 
     <form method="post" action="register.php"
           id="registerForm">
@@ -166,8 +173,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 const bytes =
                     new TextEncoder().encode(password).length;
 
-                if (username.length < 3) {
-                    alert("Το username πρέπει να έχει τουλάχιστον 3 χαρακτήρες.");
+                const usernameLength = Array.from(username).length;
+
+                if (usernameLength < 3 || usernameLength > 50) {
+                    alert("Το username πρέπει να έχει 3-50 χαρακτήρες.");
                     event.preventDefault();
 
                 } else if (bytes < 8 || bytes > 72) {

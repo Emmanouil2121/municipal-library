@@ -97,15 +97,8 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Άδειασμα δεδομένων του πίνακα `users`
+-- Ο πίνακας users παραδίδεται κενός. Οι λογαριασμοί δημιουργούνται από τη φόρμα εγγραφής.
 --
-
-INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `role_id`) VALUES
-(1, 'test', 'testemail@mail.com', '$2y$10$vJW6SzBi74yuWoWzRgueVeSOMR8ZzVXjMPowpExuPBRk8w4eLOWq6', 1),
-(2, 'test1', 'test@example.com', '$2y$10$KuidvpsowMokcQmFxuAbLeqV2JkzdNtDNkX8xxN.U7UKSfcyhX4L6', 2),
-(3, 'test45', 'test1@example.com', '$2y$10$DIug99VRw5vqs.zea9QQk.HKW/gNFBQjaupqXt.YSGzaGnuCWOznq', 2),
-(4, 'member2026', 'member2026@example.com', '$2y$10$V5XTqPtPJKcK5kFEcacNjOqPTL..kp6PF5XSjtSjBkg9hqrqReEB.', 1),
-(5, 'librarian2026', 'librarian2026@example.com', '$2y$10$yWJ0RYQrOniwEO0tZkLvUer8iN4k83.Om0EoFE.VUhM1Vjyd4PoiO', 2);
 
 --
 -- Ευρετήρια για άχρηστους πίνακες
@@ -180,7 +173,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT για πίνακα `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Περιορισμοί για άχρηστους πίνακες

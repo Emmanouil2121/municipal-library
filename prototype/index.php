@@ -1,3 +1,7 @@
+<?php
+session_start();
+$isLoggedIn = isset($_SESSION["user_id"]);
+?>
 <!DOCTYPE html>
 <html lang="el">
 <head>
@@ -21,8 +25,13 @@
             <a href="index.php">Αρχική</a>
             <a href="#about">Η βιβλιοθήκη μας</a>
             <a href="#location">Τοποθεσία</a>
-            <a href="login.php">Σύνδεση</a>
-            <a href="register.php">Εγγραφή</a>
+            <?php if ($isLoggedIn): ?>
+                <a href="dashboard.php">Dashboard</a>
+                <a href="logout.php">Αποσύνδεση</a>
+            <?php else: ?>
+                <a href="login.php">Σύνδεση</a>
+                <a href="register.php">Εγγραφή</a>
+            <?php endif; ?>
         </nav>
     </header>
 
@@ -34,7 +43,11 @@
             <p>Ένας κόσμος γνώσης, πολιτισμού
                και δημιουργικότητας σας περιμένει.</p>
 
-            <a href="register.php">Γίνετε μέλος</a>
+            <?php if ($isLoggedIn): ?>
+                <a href="dashboard.php">Μετάβαση στο Dashboard</a>
+            <?php else: ?>
+                <a href="register.php">Γίνετε μέλος</a>
+            <?php endif; ?>
         </section>
 
         <section id="about">
